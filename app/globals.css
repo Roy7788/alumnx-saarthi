@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-wa-header: #005c4b;
+  --color-wa-green: #00805f;
+  --color-wa-sent: #d9fdd3;
+  --color-wa-paper: #efeae2;
+  --color-wa-ink: #111b21;
+  --color-wa-muted: #5b6b74;
+  --color-wa-link: #0b63c4;
+  --color-chart: #6a4ce2;
+  --color-good: #0aac23;
+  --color-mid: #a3a3a3;
+  --color-bad: #dc3c3d;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, 'Noto Sans', 'Noto Sans Devanagari', sans-serif;
+  color: var(--color-wa-ink);
+}
+
+/* A quiet dot pattern instead of WhatsApp's own artwork. */
+.chat-paper {
+  background-color: var(--color-wa-paper);
+  background-image: radial-gradient(#d9d2c5 1px, transparent 1px);
+  background-size: 22px 22px;
+}

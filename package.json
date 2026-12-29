@@ -1,0 +1,48 @@
+{
+  "name": "alumnx-saarthi",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "kb:sync": "node scripts/sync-kb.mjs",
+    "mcp:check": "node --env-file=.env.local scripts/check-mcp.mjs",
+    "eval": "node scripts/eval.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "unpdf": "^3.1.1",
+    "word-extractor": "^1.0.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "docx": "^9.22.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "pdf-lib": "^1.17.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  }
+}
