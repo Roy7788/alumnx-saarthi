@@ -51,8 +51,13 @@ export function streamAnswer(input: AnswerInput): AsyncGenerator<string> {
   return streamText({ stage: 'answer', tier: 'smart', messages: buildMessages(input), meter: input.meter })
 }
 
-// Models write [3], [3, 5] or 【3】.
-const CITATION = /\s*[[【](\d+(?:\s*,\s*\d+)*)(?:†[^\]】]*)?[\]】](?!\()/g
+// Models write [3], [3, 5], 【3】 or [3], [5]. A run is removed whole, so its commas don't stay behind.
+const ONE = String.raw`[[【]\d+(?:\s*,\s*\d+)*(?:†[^\]】]*)?[\]】]`
+const RUN = String.raw`${ONE}(?:\s*,?\s*${ONE})*`
+const CITATION = new RegExp(String.raw`\s*${RUN}(?!\()`, 'g')
+const IDS = /[[【](\d+(?:\s*,\s*\d+)*)/g
+// The end of a partial reply that may still turn into a source number, or continue a run.
+const UNFINISHED = new RegExp(String.raw`\s*(?:${RUN}\s*,?\s*)?(?:[[【][^\]】]{0,30})?$`)
 
 /**
  * How to write the reply. Models tend to answer Hinglish in Devanagari, so the
@@ -72,7 +77,7 @@ export const plainSpacing = (text: string) => text.replace(/[\u00a0\u202f\u2009]
 
 /** Separates the source numbers from the reply text the user sees. */
 export function readCitations(reply: string, sections: KbChunk[]): { text: string; sources: Source[]; unanswered: boolean } {
-  const ids = new Set([...reply.matchAll(CITATION)].flatMap((m) => m[1].split(',').map(Number)))
+  const ids = new Set((reply.match(CITATION) ?? []).flatMap((run) => [...run.matchAll(IDS)].flatMap((m) => m[1].split(',').map(Number))))
   const sources: Source[] = []
   for (const { id, section } of sections) {
     if (ids.has(id) && !sources.some((s) => s.section === section)) sources.push({ id, section })
@@ -86,10 +91,10 @@ export function citationFilter() {
   return {
     push(delta: string): string {
       held += plainSpacing(delta)
-      const text = held.replace(CITATION, '')
-      const open = text.search(/\s*(?:[[【][^\]】]{0,30})?$/)
-      held = text.slice(open)
-      return text.slice(0, open)
+      const open = held.search(UNFINISHED)
+      const text = held.slice(0, open).replace(CITATION, '')
+      held = held.slice(open)
+      return text
     },
     flush(): string {
       const rest = held.replace(CITATION, '')

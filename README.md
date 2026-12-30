@@ -46,8 +46,9 @@ After adding the jobs link, run `npm run mcp:check` to see what the portal retur
 | Decision | Reason |
 |---|---|
 | Keyword search (BM25) instead of a vector database | The document is only 54 short sections. This needs no extra service or AI call, and it is easy to see why a section was chosen. The first AI step rewrites each question in English, which handles Hindi, typos and follow-ups. For hundreds of documents I would add embeddings. |
+| Gemini 3.1 Flash-Lite for every step | The steps are small and guided by a prompt, a schema or the sections found, so a low-cost model is enough. Groq is only a backup. |
 | Fixed steps instead of a free-running agent | A normal message or resume takes two AI calls, so cost and behaviour are predictable and every step can be measured. |
-| One small call for intent, topic, language and mood | Four answers for the price of one, on the cheaper model. |
+| One small call for intent, topic, language and mood | Four answers for the price of one. |
 | Rules plus AI for ranking jobs | Rules score skills, role, experience and country for every job. The AI then reviews the best 12, and the two scores are averaged. Weak matches are hidden. If the AI fails, the rules still give an order. |
 | Postgres for everything | Chats, ratings and costs are linked, so the dashboard is a few queries. |
 | No sign-up | Each visitor gets a private signed cookie. The trade-off is that chats do not follow them to another device. |
@@ -78,7 +79,7 @@ Run `npx playwright install chromium` once before the browser tests.
 ## Known limits
 
 - Scanned resumes without selectable text are not supported.
-- Costs are estimates at paid prices from 29 December 2026, set in `lib/llm/pricing.ts`.
+- Costs are estimates at paid prices from 30 December 2026, set in `lib/llm/pricing.ts`.
 
 ## Where things are
 

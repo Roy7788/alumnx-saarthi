@@ -23,6 +23,20 @@ describe('citations', () => {
     expect(readCitations('Hello [99]', sections).sources).toEqual([])
   })
 
+  it('leaves no commas behind when a sentence has several sources', () => {
+    const reply = 'Costs ₹20,060 [10], [11]. Starts Jan [11], online [10]'
+    const text = 'Costs ₹20,060. Starts Jan, online'
+    const read = readCitations(reply, sections)
+    expect(read.text).toBe(text)
+    expect(read.sources).toHaveLength(2)
+    for (let size = 1; size < 9; size++) {
+      const filter = citationFilter()
+      let shown = ''
+      for (let i = 0; i < reply.length; i += size) shown += filter.push(reply.slice(i, i + size))
+      expect(shown + filter.flush()).toBe(text)
+    }
+  })
+
   it('leaves links alone', () => {
     expect(readCitations('See [1](https://a.b)', sections).text).toBe('See [1](https://a.b)')
   })

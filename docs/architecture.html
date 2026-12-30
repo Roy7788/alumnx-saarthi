@@ -1,59 +1,77 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><title>Saarthi architecture</title>
 <style>
-body{margin:0;width:1400px;padding:40px;box-sizing:border-box;font:16px/1.4 'Segoe UI',system-ui,sans-serif;color:#111b21;background:#fff}
-h1{margin:0;font-size:28px}p.sub{margin:4px 0 28px;color:#4b5b64}
-.grid{display:grid;grid-template-columns:200px 36px 1fr 36px 250px;align-items:center}
-.box{border:1.5px solid #9aa8a4;border-radius:10px;padding:12px 14px;background:#fff}
+body{margin:0;width:1500px;padding:40px;box-sizing:border-box;font:16px/1.4 'Segoe UI',system-ui,sans-serif;color:#111b21;background:#fff}
+h1{margin:0;font-size:28px}p.sub{margin:4px 0 22px;color:#4b5b64}
+h2{margin:0 0 10px;font-size:18px;color:#005c4b}
+.box{border:1.5px solid #9aa8a4;border-radius:10px;padding:11px 14px;background:#fff}
 .box b{display:block}.box small{color:#4b5b64;font-size:14px;line-height:1.35;display:block}
-.ai{background:#eef7f3;border-color:#00805f}.ext{background:#f6f6f6;border-style:dashed}
-.arrow{text-align:center;font-size:24px;color:#00805f}
-.agent{border:2px solid #005c4b;border-radius:14px;padding:18px}
-.agent h2{margin:0 0 12px;font-size:18px;color:#005c4b}
-.lanes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
-.lane{display:flex;flex-direction:column}.lane h3{margin:0 0 8px;font-size:15px;color:#4b5b64;font-weight:600}
-.down{text-align:center;color:#00805f;line-height:1.3}
-.col{display:flex;flex-direction:column;gap:14px}
-.key{display:flex;gap:26px;margin-top:26px;font-size:14px;color:#4b5b64}.key i{display:inline-block;width:22px;height:14px;border-radius:4px;border:1.5px solid;vertical-align:-2px;margin-right:6px}
+.box em{font-style:normal;font-weight:600;color:#00694e;font-size:13px;display:block;margin-top:3px}
+.ai{background:#eef7f3;border-color:#00805f}.tool{background:#eef3fb;border-color:#3b6fb6}.tool em{color:#2c5a99}
+.panel{border:2px solid #005c4b;border-radius:14px;padding:18px;margin-bottom:18px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.lane h3{margin:0 0 8px;font-size:15px;color:#4b5b64;font-weight:600}
+.down{text-align:center;color:#00805f;line-height:1.45;font-size:15px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.flow{display:grid;grid-template-columns:1fr 34px 1fr 34px 1.15fr;align-items:center;row-gap:12px}
+.arrow{text-align:center;font-size:22px;color:#00805f}
+.tall{grid-row:1/3;grid-column:5}
+.key{display:flex;gap:26px;font-size:14px;color:#4b5b64}.key i{display:inline-block;width:22px;height:14px;border-radius:4px;border:1.5px solid;vertical-align:-2px;margin-right:6px}
 </style>
-<h1>Saarthi: how one message is answered</h1>
-<p class="sub">An assistant for Alumnx AI Labs. Next.js app on Vercel, Postgres for memory.</p>
-<div class="grid">
-  <div class="col">
-    <div class="box"><b>WhatsApp-style chat</b><small>Questions, resume upload, 😊 😐 🙁 rating</small></div>
-    <div class="box"><b>Analytics dashboard</b><small>Password-protected, for the Alumnx team</small></div>
-  </div>
-  <div class="arrow">→</div>
-  <div class="agent">
-    <h2>Saarthi agent</h2>
-    <div class="lanes">
-      <div class="lane">
-        <h3>When the user types a message</h3>
-        <div class="box ai"><b>1. Understand</b><small>One small AI call: intent, topic, language, mood, and the question rewritten in English for search</small></div>
-        <div class="down">question ↓ &nbsp;&nbsp;&nbsp; asks for jobs → job search</div>
-        <div class="box"><b>2. Search the Knowledge Base</b><small>Keyword ranking (BM25) over 54 sections</small></div>
-        <div class="down">↓</div>
-        <div class="box ai"><b>3. Write the answer</b><small>Only from the sections found, with sources. If it isn't there, say so and log the gap</small></div>
-      </div>
-      <div class="lane">
-        <h3>When the user uploads a resume</h3>
-        <div class="box"><b>1. Read the file</b><small>PDF or Word, in memory only. Email, phone and links removed</small></div>
-        <div class="down">↓</div>
-        <div class="box ai"><b>2. Build a skills profile</b><small>Skills, years, roles, qualifications, city</small></div>
-        <div class="down">↓</div>
-        <div class="box"><b>3. Search jobs through MCP</b><small>By resume and by role, duplicates removed. post_job is blocked in code</small></div>
-        <div class="down">↓</div>
-        <div class="box ai"><b>4. Rank</b><small>Rules score every job, AI reviews the best 12. Up to 5 shown, with fit, reason and gap</small></div>
-      </div>
-    </div>
-  </div>
-  <div class="arrow">↔</div>
-  <div class="col">
-    <div class="box ext"><b>AI models</b><small>Gemini first, Groq if Gemini is busy</small></div>
-    <div class="box ext"><b>Alumnx Jobs (MCP)</b><small>search_jobs_by_keyword<br>search_jobs_by_resume</small></div>
-    <div class="box"><b>Knowledge Base</b><small>Synced from the official Google Doc</small></div>
-    <div class="box"><b>Postgres</b><small>Chats, skills profile, facts, ratings, tokens and cost of every step</small></div>
+<h1>Saarthi: agent architecture</h1>
+<p class="sub">A WhatsApp-style assistant for Alumnx AI Labs. Next.js on Vercel, Postgres for storage.</p>
+
+<div class="panel">
+  <h2>The three parts of the agent</h2>
+  <div class="three">
+    <div class="box ai"><b>LLM</b><small>gemini-3.1-flash-lite for every step. Groq (gpt-oss) is used only if Gemini fails.</small></div>
+    <div class="box"><b>System prompt</b><small>Role, answer only from the Knowledge Base, what to say when the answer is not there, never invent jobs.</small></div>
+    <div class="box tool"><b>Tools</b><small>search_knowledge_base, read_resume_file, search_jobs_by_keyword, search_jobs_by_resume. post_job is blocked in code.</small></div>
   </div>
 </div>
-<div class="key"><span><i style="background:#eef7f3;border-color:#00805f"></i>AI call, metered for tokens and cost</span><span><i style="border-color:#9aa8a4"></i>Plain code or data</span><span><i style="background:#f6f6f6;border-color:#9aa8a4;border-style:dashed"></i>Outside service</span></div>
+
+<div class="panel">
+  <h2>Scopes 1 and 2: how a message or resume is handled</h2>
+  <div class="lanes">
+    <div class="lane">
+      <h3>The user types a message</h3>
+      <div class="box ai"><b>1. Understand</b><small>Intent, topic, language, AI-evaluated sentiment, and the question rewritten in English for search</small><em>LLM: gemini-3.1-flash-lite</em></div>
+      <div class="down">question ↓ &nbsp;&nbsp;|&nbsp;&nbsp; asks for jobs ↓</div>
+      <div class="split">
+        <div class="box tool"><b>2. Search the Knowledge Base</b><small>BM25 over 54 sections. No vector database</small><em>Tool: search_knowledge_base</em></div>
+        <div class="box tool"><b>2. Search jobs</b><small>By the role named, plus the resume if one was shared. Shows up to 5 jobs</small><em>Tools: search_jobs_by_keyword, search_jobs_by_resume</em></div>
+      </div>
+      <div class="split"><div class="down">↓</div><div></div></div>
+      <div class="box ai"><b>3. Write the answer</b><small>Only from the sections found, with sources. If it isn't there, say so, give the support contact and log the gap</small><em>LLM: gemini-3.1-flash-lite</em></div>
+    </div>
+    <div class="lane">
+      <h3>The user uploads a resume</h3>
+      <div class="box tool"><b>1. Read the file</b><small>PDF or Word, in memory only. Email, phone and links removed</small><em>Tool: read_resume_file</em></div>
+      <div class="down">↓</div>
+      <div class="box ai"><b>2. Build a skills profile</b><small>Skills, years, roles, qualifications, city</small><em>LLM: gemini-3.1-flash-lite</em></div>
+      <div class="down">↓</div>
+      <div class="box tool"><b>3. Search Alumnx Jobs through MCP</b><small>By resume and by role, duplicates removed</small><em>Tools: search_jobs_by_resume, search_jobs_by_keyword</em></div>
+      <div class="down">↓</div>
+      <div class="box ai"><b>4. Rank</b><small>Rules score every job, the LLM reviews the best 12. Up to 5 shown, with fit, reason and gap</small><em>LLM: gemini-3.1-flash-lite</em></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Scope 3: feedback and analytics</h2>
+  <div class="flow">
+    <div class="box"><b>Human feedback</b><small>The user taps 😊 Happy, 😐 Neutral or 🙁 Not happy under a reply</small></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>feedback table</b><small>Only ratings given by people</small></div>
+    <div class="arrow">→</div>
+    <div class="box tall"><b>Analytics dashboard (password-protected)</b><small>Two separate charts: “Human provided” and “AI evaluated”. Every rating is labelled with its source. A person's rating always replaces the AI's estimate for that reply.<br><br>Also: topics, unanswered questions, and tokens and cost per query, conversation, day and step.</small></div>
+    <div class="box ai"><b>AI-evaluated sentiment</b><small>The Understand step estimates it from the conversation, with a short reason</small></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>messages.ai_sentiment</b><small>A separate field. It never writes to the feedback table</small></div>
+    <div class="arrow">→</div>
+  </div>
+</div>
+
+<div class="key"><span><i style="background:#eef7f3;border-color:#00805f"></i>LLM call, tokens and cost recorded</span><span><i style="background:#eef3fb;border-color:#3b6fb6"></i>Tool</span><span><i style="border-color:#9aa8a4"></i>Prompt, data or screen</span></div>
 </html>

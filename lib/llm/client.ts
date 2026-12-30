@@ -20,8 +20,9 @@ interface Target {
 
 const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions'
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions'
+// One low-cost Gemini model does every step. Groq is only the backup.
 const MODELS = {
-  gemini: { fast: 'gemini-3.5-flash-lite', smart: 'gemini-3.8-flash' },
+  gemini: { fast: 'gemini-3.1-flash-lite', smart: 'gemini-3.1-flash-lite' },
   groq: { fast: 'openai/gpt-oss-20b', smart: 'openai/gpt-oss-120b' },
 } as const
 const TIMEOUT_MS = 25_000

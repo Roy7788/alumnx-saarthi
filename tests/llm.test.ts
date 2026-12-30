@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 import { completeJson, streamText } from '@/lib/llm/client'
-import { estimateCost } from '@/lib/llm/pricing'
 import type { StageUsage } from '@/lib/types'
 
 const sse = (...events: object[]) => new Response(events.map((e) => `data: ${JSON.stringify(e)}\n\n`).join('') + 'data: [DONE]\n\n')
@@ -57,8 +56,11 @@ describe('AI client', () => {
     expect(usage).toHaveLength(2)
   })
 
-  it('uses the price for the date', () => {
-    expect(estimateCost('gemini-3.8-flash', 1e6, 0, new Date('2026-12-30'))).toBe(0.75)
-    expect(estimateCost('gemini-3.8-flash', 1e6, 0, new Date('2027-01-02'))).toBe(1.5)
+  it('uses Gemini 3.1 Flash-Lite for every step, at its own price', async () => {
+    const reply = Response.json({ choices: [{ message: { content: '{"a":1}' } }], usage: { prompt_tokens: 1e6, completion_tokens: 1e6, total_tokens: 2e6 } })
+    vi.mocked(fetch).mockResolvedValueOnce(reply).mockResolvedValueOnce(sse(word('Hi'), { usage: { prompt_tokens: 1e6, completion_tokens: 1e6, total_tokens: 2e6 } }))
+    await completeJson({ stage: 'understand', tier: 'fast', messages, schema: z.object({ a: z.number() }), meter })
+    await read()
+    expect(usage).toMatchObject([{ model: 'gemini-3.1-flash-lite', costUsd: 1.75 }, { model: 'gemini-3.1-flash-lite', costUsd: 1.75 }])
   })
 })

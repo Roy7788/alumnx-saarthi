@@ -9,6 +9,7 @@ const conversations = {}
 let cookie = ''
 let passed = 0
 let cost = 0
+const used = {}
 
 for (const [i, c] of cases.entries()) {
   if (i) await new Promise((r) => setTimeout(r, pause))
@@ -30,8 +31,17 @@ for (const [i, c] of cases.entries()) {
     ...(c.expect && reply?.data.unanswered ? ['wrongly said the answer is not known'] : []),
   ]
   cost += (reply?.usage ?? []).reduce((n, u) => n + u.costUsd, 0)
+  for (const u of reply?.usage ?? []) {
+    const step = (used[`${u.stage} on ${u.model}`] ??= { calls: 0, input: 0, output: 0 })
+    step.calls++
+    step.input += u.inputTokens
+    step.output += u.outputTokens
+  }
   if (!problems.length) passed++
   console.log(`${problems.length ? 'FAIL' : 'ok  '} ${c.ask}\n     ${text.replace(/\n+/g, ' / ')}\n     sources: ${(reply?.data.sources ?? []).map((s) => s.id).join(', ') || '-'}${problems.length ? `\n     ${problems.join('; ')}` : ''}`)
 }
 console.log(`\n${passed} of ${cases.length} passed. Estimated cost $${cost.toFixed(4)}.`)
+for (const [step, u] of Object.entries(used)) {
+  console.log(`${step}: ${u.calls} calls, average ${Math.round(u.input / u.calls)} tokens in, ${Math.round(u.output / u.calls)} out`)
+}
 process.exitCode = passed === cases.length ? 0 : 1
