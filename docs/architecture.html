@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><title>Saarthi architecture</title>
+<html lang="en"><meta charset="utf-8"><title>Saarthi agent flowchart</title>
 <style>
 body{margin:0;width:1500px;padding:40px;box-sizing:border-box;font:16px/1.4 'Segoe UI',system-ui,sans-serif;color:#111b21;background:#fff}
 h1{margin:0;font-size:28px}p.sub{margin:4px 0 22px;color:#4b5b64}
@@ -19,7 +19,7 @@ h2{margin:0 0 10px;font-size:18px;color:#005c4b}
 .tall{grid-row:1/3;grid-column:5}
 .key{display:flex;gap:26px;font-size:14px;color:#4b5b64}.key i{display:inline-block;width:22px;height:14px;border-radius:4px;border:1.5px solid;vertical-align:-2px;margin-right:6px}
 </style>
-<h1>Saarthi: agent architecture</h1>
+<h1>Saarthi: agent flowchart</h1>
 <p class="sub">A WhatsApp-style assistant for Alumnx AI Labs. Next.js on Vercel, Postgres for storage.</p>
 
 <div class="panel">
@@ -65,7 +65,7 @@ h2{margin:0 0 10px;font-size:18px;color:#005c4b}
     <div class="arrow">→</div>
     <div class="box"><b>feedback table</b><small>Only ratings given by people</small></div>
     <div class="arrow">→</div>
-    <div class="box tall"><b>Analytics dashboard (password-protected)</b><small>Two separate charts: “Human provided” and “AI evaluated”. Every rating is labelled with its source. A person's rating always replaces the AI's estimate for that reply.<br><br>Also: topics, unanswered questions, and tokens and cost per query, conversation, day and step.</small></div>
+    <div class="box tall"><b>Analytics dashboard (password-protected)</b><small>Two separate charts: “Human provided” and “AI evaluated”. Every rating is labelled with its source. Both values stay saved. Each reply is counted once: in the human chart if a person rated it, otherwise in the AI chart.<br><br>Also: topics, unanswered questions, and tokens and cost per query, conversation, day and step.</small></div>
     <div class="box ai"><b>AI-evaluated sentiment</b><small>The Understand step estimates it from the conversation, with a short reason</small></div>
     <div class="arrow">→</div>
     <div class="box"><b>messages.ai_sentiment</b><small>A separate field. It never writes to the feedback table</small></div>
